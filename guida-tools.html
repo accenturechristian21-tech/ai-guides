@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I migliori tool AI del 2025 — AI Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="reading-progress"></div>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="index.html">Home</a><span class="sep"> / </span>
+          <a href="archive.html">Guide</a><span class="sep"> / </span>
+          <span class="current">Tool AI 2025</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn btn-ghost" onclick="openModal('login')" id="topbar-auth-btn">Accedi</button>
+      </div>
+    </header>
+
+    <main class="page page-narrow">
+      <div class="guide-layout">
+        <div>
+          <div class="guide-header">
+            <a href="archive.html" class="back-link">← Tutte le guide</a>
+            <h1>I migliori tool AI <span>del 2025</span></h1>
+            <div class="guide-meta-bar">
+              <span class="meta-pill">🛠️ Tool</span>
+              <span class="meta-pill">⏱ 9 min</span>
+              <span class="meta-pill">🎯 Base</span>
+              <button class="fav-btn" id="fav-btn">☆ Salva</button>
+            </div>
+          </div>
+
+          <div class="article">
+
+            <div class="section" id="s-panoramica">
+              <h2>🗺️ Il panorama dei tool AI</h2>
+              <p>Nel 2025 esistono centinaia di tool AI. Il problema non è trovarne uno — è capire quale usare per cosa. Questa guida ti dà una mappa chiara divisa per categoria, con i pro e i contro di ciascuno.</p>
+              <div class="callout callout-info">
+                💡 <strong>Come leggere questa guida:</strong> Ogni categoria ha un "tool consigliato per iniziare". Non provare tutto insieme — scegli una categoria, padroneggiala, poi passa alla successiva.
+              </div>
+            </div>
+
+            <div class="section" id="s-assistenti">
+              <h2>💬 Assistenti di testo e ragionamento</h2>
+              <p>Sono i tool più noti: chatbot avanzati capaci di rispondere a domande, scrivere, analizzare documenti, ragionare su problemi complessi.</p>
+
+              <ul>
+                <li>
+                  <strong>ChatGPT</strong> (OpenAI) — il più diffuso al mondo. Ottimo per uso generale, ha plugin, web search, analisi di file. Versione gratuita con GPT-4o mini, a pagamento con GPT-4o e o1.
+                </li>
+                <li>
+                  <strong>Claude</strong> (Anthropic) — eccellente per testi lunghi, codice, ragionamento. Context window enorme (200k token). Risponde in modo più cauto e strutturato. Piano gratuito disponibile.
+                </li>
+                <li>
+                  <strong>Gemini</strong> (Google) — integrato in Google Workspace (Gmail, Docs, Drive). Ottimo per chi usa già l'ecosistema Google. Gemini 1.5 Pro ha 1 milione di token di contesto.
+                </li>
+                <li>
+                  <strong>Perplexity AI</strong> — AI con ricerca web in tempo reale integrata. Ideale per ricerca e fact-checking. Ogni risposta cita le fonti. Alternativa moderna a Google.
+                </li>
+                <li>
+                  <strong>Mistral / Le Chat</strong> — modello europeo (francese), open source e disponibile via API. Ottimo per chi vuole privacy e sovranità sui dati.
+                </li>
+              </ul>
+
+              <div class="callout callout-tip">
+                ✅ <strong>Consiglio:</strong> Inizia con ChatGPT (gratuito) o Claude (gratuito). Usa Perplexity quando hai bisogno di informazioni aggiornate o vuoi citare fonti verificate.
+              </div>
+            </div>
+
+            <div class="section" id="s-immagini">
+              <h2>🎨 Generazione di immagini</h2>
+              <p>Questi tool creano immagini da testo (text-to-image). Scrivi una descrizione e ottieni un'immagine in secondi.</p>
+
+              <ul>
+                <li>
+                  <strong>Midjourney</strong> — qualità artistica superiore, amato da designer e creativi. Funziona via Discord. A pagamento (da $10/mese). Il benchmark di qualità del settore.
+                </li>
+                <li>
+                  <strong>DALL-E 3</strong> (OpenAI) — integrato direttamente in ChatGPT. Ottimo per uso pratico quotidiano senza dover imparare un tool separato. Rispetta bene le istruzioni testuali.
+                </li>
+                <li>
+                  <strong>Stable Diffusion</strong> — open source, installabile in locale sul tuo PC. Totalmente gratuito, illimitato, ma richiede GPU e configurazione tecnica.
+                </li>
+                <li>
+                  <strong>Adobe Firefly</strong> — integrato in Photoshop e Creative Cloud. Addestrato su immagini con licenza, quindi sicuro per uso commerciale. Ideale per professionisti Adobe.
+                </li>
+                <li>
+                  <strong>Ideogram</strong> — eccellente per immagini con testo integrato (loghi, poster, grafiche). Problema storico di Midjourney risolto.
+                </li>
+              </ul>
+
+              <div class="code-block">
+                <div class="code-header"><span class="code-lang">ESEMPIO — Prompt per Midjourney</span><button class="copy-btn">Copia</button></div>
+                <pre><span class="cmt"># Struttura di un buon prompt immagine:</span>
+<span class="str">"[soggetto], [stile], [illuminazione], [dettagli tecnici]"</span>
+
+<span class="cmt"># Esempio pratico:</span>
+<span class="str">"A futuristic city at sunset, cyberpunk style,
+neon lights reflecting on wet streets, cinematic
+lighting, 4K, ultra detailed, Blade Runner aesthetic"</span>
+
+<span class="cmt"># Parametri Midjourney utili:</span>
+<span class="str">--ar 16:9</span>    <span class="cmt"># aspect ratio widescreen</span>
+<span class="str">--style raw</span>  <span class="cmt"># meno "opinionato", più fotografico</span>
+<span class="str">--q 2</span>        <span class="cmt"># qualità massima (più lento)</span></pre>
+              </div>
+            </div>
+
+            <div class="section" id="s-codice">
+              <h2>💻 Tool per la programmazione</h2>
+              <p>L'AI ha rivoluzionato lo sviluppo software. Questi tool completano codice, spiegano bug, scrivono test, refactorizzano.</p>
+
+              <ul>
+                <li>
+                  <strong>GitHub Copilot</strong> — il più usato. Integrato in VS Code, JetBrains, Neovim. Suggerisce codice in tempo reale mentre scrivi. $10/mese, gratuito per studenti e open source.
+                </li>
+                <li>
+                  <strong>Cursor</strong> — editor VS Code-based con AI profonda integrata. Puoi chattare con il tuo codebase intero, chiedere modifiche a più file contemporaneamente. $20/mese.
+                </li>
+                <li>
+                  <strong>Claude per codice</strong> — via API o claude.ai. Eccellente per debugging complesso, refactoring, spiegazioni dettagliate. Context window enorme = può analizzare file lunghi.
+                </li>
+                <li>
+                  <strong>Replit AI</strong> — ambiente cloud completo con AI integrata. Ideale per chi inizia: niente setup locale, basta aprire il browser e scrivere codice.
+                </li>
+                <li>
+                  <strong>Tabnine</strong> — alternativa a Copilot, può girare in locale (privacy totale). Supporta tutti i linguaggi principali.
+                </li>
+              </ul>
+
+              <div class="callout callout-tip">
+                ✅ <strong>Stack consigliato per sviluppatori:</strong> Cursor (editor) + Claude API (per task complessi) + GitHub Copilot (se già usi VS Code standard).
+              </div>
+            </div>
+
+            <div class="section" id="s-audio">
+              <h2>🎙️ Audio e voce</h2>
+              <p>Da testo a voce, da voce a testo, clonazione vocale: l'AI audio ha fatto passi da gigante.</p>
+
+              <ul>
+                <li>
+                  <strong>ElevenLabs</strong> — text-to-speech di qualità umana. Supporta italiano, clonazione vocale da pochi secondi di audio. Usato per podcast, video, audiolibri. Piano gratuito limitato.
+                </li>
+                <li>
+                  <strong>Whisper</strong> (OpenAI) — speech-to-text open source. Trascrive audio in 99 lingue con precisione eccellente. Gratuito, installabile in locale.
+                </li>
+                <li>
+                  <strong>Descript</strong> — editor audio/video dove puoi modificare l'audio modificando il testo trascritto. Rivoluzionario per podcast e video.
+                </li>
+                <li>
+                  <strong>Suno / Udio</strong> — generazione musicale completa da testo. Scrivi "canzone pop italiana su un caffè mattutino" e ottieni una canzone con voce e strumenti.
+                </li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-video">
+              <h2>🎬 Generazione video</h2>
+              <p>Il settore più in evoluzione nel 2025. La qualità ha fatto un salto enorme rispetto a un anno fa.</p>
+
+              <ul>
+                <li>
+                  <strong>Runway Gen-3</strong> — leader nella generazione video AI. Text-to-video, image-to-video, editing avanzato. Usato in produzioni cinematografiche reali.
+                </li>
+                <li>
+                  <strong>Sora</strong> (OpenAI) — genera video fino a 1 minuto di alta qualità. Ancora in accesso limitato ma già impressionante per coerenza fisica e visiva.
+                </li>
+                <li>
+                  <strong>Kling AI</strong> — alternativa cinese di qualità elevata, più accessibile economicamente. Ottimo per content creator.
+                </li>
+                <li>
+                  <strong>HeyGen</strong> — avatar video AI. Crei presentazioni con un "presentatore" virtuale. Ottimo per training aziendali e video marketing.
+                </li>
+              </ul>
+
+              <div class="callout callout-warning">
+                ⚠️ <strong>Attenzione deepfake:</strong> Questi tool possono creare contenuti falsi convincenti. Usali in modo etico e responsabile. Molte piattaforme richiedono watermark obbligatori.
+              </div>
+            </div>
+
+            <div class="section" id="s-produttivita">
+              <h2>📋 Produttività e lavoro</h2>
+              <p>Tool AI integrati nei software che già usi ogni giorno.</p>
+
+              <ul>
+                <li>
+                  <strong>Notion AI</strong> — AI integrata in Notion. Scrive, riassume, traduce note, genera action item dalle riunioni. Se usi già Notion, è immediato.
+                </li>
+                <li>
+                  <strong>Microsoft Copilot 365</strong> — AI in Word, Excel, PowerPoint, Teams, Outlook. Riassume email, crea presentazioni, analizza dati in Excel. Richiede licenza M365 Business.
+                </li>
+                <li>
+                  <strong>Otter.ai</strong> — trascrizione automatica di riunioni Zoom/Teams/Meet con riassunto e action item. Indispensabile per chi fa molte call.
+                </li>
+                <li>
+                  <strong>Gamma</strong> — crea presentazioni professionali da un prompt di testo. Alternativa AI-first a PowerPoint.
+                </li>
+                <li>
+                  <strong>Make / Zapier AI</strong> — automazione no-code con AI. Connette centinaia di app e crea workflow automatici descrivendoli in linguaggio naturale.
+                </li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-scegliere">
+              <h2>🎯 Come scegliere il tool giusto</h2>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <h3>Definisci il problema</h3>
+                    <p>Non cercare "il miglior tool AI" in generale. Chiediti: voglio scrivere meglio? Programmare più velocemente? Creare contenuti visivi? La categoria viene prima del tool.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <h3>Testa i piani gratuiti</h3>
+                    <p>Quasi tutti i tool hanno un piano gratuito o trial. Prova 2-3 opzioni nella stessa categoria prima di pagare. I limiti del piano gratuito spesso bastano per capire se lo strumento fa al caso tuo.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <h3>Considera l'integrazione</h3>
+                    <p>Un tool che si integra nel tuo workflow esistente vale più di uno migliore ma separato. GitHub Copilot in VS Code è più utile di un tool esterno più potente che richiede copia-incolla.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">4</div>
+                  <div class="step-content">
+                    <h3>Valuta privacy e costi</h3>
+                    <p>Attenzione a cosa carichi: dati aziendali sensibili, codice proprietario, documenti riservati. Leggi le policy. Per uso aziendale, considera tool con garanzie enterprise o soluzioni on-premise.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="comments-section" style="margin-top:2rem">
+            <h2>💬 Commenti</h2>
+            <div class="comment-form">
+              <form id="comment-form">
+                <textarea id="comment-text" placeholder="Scrivi un commento o una domanda..."></textarea>
+                <div class="comment-form-footer">
+                  <span class="comment-login-note" id="comment-login-note"></span>
+                  <button type="submit" class="submit-comment" id="comment-submit">Pubblica</button>
+                </div>
+              </form>
+            </div>
+            <div class="comments-list" id="comments-list"></div>
+          </div>
+        </div>
+
+        <aside class="guide-toc">
+          <div class="toc-title">In questa guida</div>
+          <ul class="toc-list">
+            <li><a href="#s-panoramica">Panoramica</a></li>
+            <li><a href="#s-assistenti">Assistenti di testo</a></li>
+            <li><a href="#s-immagini">Immagini</a></li>
+            <li><a href="#s-codice">Programmazione</a></li>
+            <li><a href="#s-audio">Audio e voce</a></li>
+            <li><a href="#s-video">Video</a></li>
+            <li><a href="#s-produttivita">Produttività</a></li>
+            <li><a href="#s-scegliere">Come scegliere</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+    <footer><span>AI Guide — Contenuti gratuiti 🇮🇹</span><span>© 2025</span></footer>
+  </div>
+</div>
+
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h2>Benvenuto</h2><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login" onclick="switchTab('login')">Accedi</button>
+      <button class="modal-tab" data-tab="register" onclick="switchTab('register')">Registrati</button>
+    </div>
+    <div class="modal-panel" data-panel="login">
+      <div class="form-group"><label>Email</label><input id="auth-email" type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password</label><input id="auth-pass" type="password" placeholder="••••••••"></div>
+      <p class="form-error" id="auth-error"></p>
+      <button class="form-submit" id="auth-submit" onclick="handleAuth('login')">Accedi</button>
+    </div>
+    <div class="modal-panel" data-panel="register" style="display:none">
+      <div class="form-group"><label>Email</label><input id="auth-email" type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password (min 8 caratteri)</label><input id="auth-pass" type="password" placeholder="••••••••"></div>
+      <p class="form-error" id="auth-error"></p>
+      <button class="form-submit" id="auth-submit" onclick="handleAuth('register')">Registrati</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderSidebar('tools');
+  const user = getUser();
+  const authBtn = document.getElementById('topbar-auth-btn');
+  if (user && authBtn) { authBtn.textContent = user.email.split('@')[0]; authBtn.onclick = () => { clearAuth(); location.reload(); }; }
+  initFavorite('tools');
+  initComments('tools');
+});
+</script>
+</body>
+</html>

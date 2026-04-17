@@ -30,14 +30,17 @@ function renderSidebar(activeId) {
 
       <div class="nav-section">
         <div class="nav-section-title">Guide recenti</div>
+        <a href="guida-intro.html" class="nav-item" data-id="intro">
+          <span class="nav-icon">🧬</span> Cos'è l'AI e gli LLM
+        </a>
+        <a href="guida-tools.html" class="nav-item" data-id="tools">
+          <span class="nav-icon">🛠️</span> I migliori tool AI
+        </a>
         <a href="guida-agente.html" class="nav-item" data-id="agente">
           <span class="nav-icon">🤖</span> Creare un Agente AI
         </a>
-        <a href="guida-api.html" class="nav-item" data-id="api">
-          <span class="nav-icon">🔌</span> Agganciare un'API
-        </a>
-        <a href="guida-prompt.html" class="nav-item" data-id="prompt">
-          <span class="nav-icon">✍️</span> Scrivere un Prompt
+        <a href="archive.html" class="nav-item" data-id="archive-more" style="color:var(--muted);font-size:.8rem;padding:.35rem 1.4rem">
+          <span class="nav-icon">···</span> Altre 2 guide →
         </a>
       </div>
 

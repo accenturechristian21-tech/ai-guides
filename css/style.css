@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --bg:          #09090e;
-  --bg-surface:  #111118;
-  --bg-raised:   #17171f;
-  --bg-hover:    #1d1d28;
-  --border:      #222232;
-  --border-hi:   #333348;
+  --bg:          #0d1117;
+  --bg-surface:  #161b22;
+  --bg-raised:   #1c2128;
+  --bg-hover:    #21262d;
+  --border:      #30363d;
+  --border-hi:   #424a53;
   --accent:      #7c3aed;
   --accent-h:    #6d28d9;
   --accent-l:    #a78bfa;
@@ -490,6 +490,8 @@ body {
 .icon-purple { background: rgba(124,58,237,.15); border: 1px solid rgba(124,58,237,.2); }
 .icon-green  { background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.2); }
 .icon-orange { background: rgba(245,158,11,.12); border: 1px solid rgba(245,158,11,.2); }
+.icon-blue   { background: rgba(59,130,246,.12); border: 1px solid rgba(59,130,246,.2); }
+.icon-teal   { background: rgba(20,184,166,.12); border: 1px solid rgba(20,184,166,.2); }
 
 .card-tag {
   font-size: .7rem;
@@ -503,6 +505,8 @@ body {
 .tag-purple { color: var(--accent-l); background: var(--accent-glow); }
 .tag-green  { color: var(--green);    background: rgba(16,185,129,.1); }
 .tag-orange { color: var(--orange);   background: rgba(245,158,11,.1); }
+.tag-blue   { color: #93c5fd;         background: rgba(59,130,246,.1); }
+.tag-teal   { color: #5eead4;         background: rgba(20,184,166,.1); }
 
 .guide-card h3 { font-size: 1rem; font-weight: 700; line-height: 1.3; }
 .guide-card p  { color: var(--sub); font-size: .855rem; flex: 1; }

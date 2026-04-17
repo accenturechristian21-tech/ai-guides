@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cos'è l'AI e gli LLM — AI Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="reading-progress"></div>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="index.html">Home</a><span class="sep"> / </span>
+          <a href="archive.html">Guide</a><span class="sep"> / </span>
+          <span class="current">Cos'è l'AI</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn btn-ghost" onclick="openModal('login')" id="topbar-auth-btn">Accedi</button>
+      </div>
+    </header>
+
+    <main class="page page-narrow">
+      <div class="guide-layout">
+        <div>
+          <div class="guide-header">
+            <a href="archive.html" class="back-link">← Tutte le guide</a>
+            <h1>Cos'è l'AI e come funzionano <span>gli LLM</span></h1>
+            <div class="guide-meta-bar">
+              <span class="meta-pill">🧬 Fondamenti</span>
+              <span class="meta-pill">⏱ 10 min</span>
+              <span class="meta-pill">🎯 Base</span>
+              <button class="fav-btn" id="fav-btn">☆ Salva</button>
+            </div>
+          </div>
+
+          <div class="article">
+
+            <div class="section" id="s-ai">
+              <h2>🤖 Cos'è l'intelligenza artificiale?</h2>
+              <p>L'intelligenza artificiale (AI) è un ramo dell'informatica che crea sistemi capaci di svolgere compiti che normalmente richiedono intelligenza umana: riconoscere immagini, capire il linguaggio, prendere decisioni, generare testo.</p>
+              <p>Non si tratta di macchine "pensanti" come nei film di fantascienza — sono sistemi matematici molto sofisticati che imparano dai dati.</p>
+              <div class="callout callout-info">
+                💡 <strong>Analogia:</strong> Immagina milioni di esempi di gatti e non-gatti. Il modello impara a riconoscere i pattern che distinguono un gatto, senza che nessuno abbia scritto una regola esplicita.
+              </div>
+            </div>
+
+            <div class="section" id="s-tipi">
+              <h2>📊 I tipi di AI che usi ogni giorno</h2>
+              <ul>
+                <li><strong>AI predittiva</strong> — Netflix che suggerisce serie, Spotify che crea playlist, le pubblicità su Instagram. Prevede cosa vuoi vedere.</li>
+                <li><strong>Computer Vision</strong> — Face ID sul telefono, riconoscimento targhe, diagnosi mediche da radiografie.</li>
+                <li><strong>AI generativa</strong> — ChatGPT, Claude, Midjourney. <em>Crea</em> nuovo contenuto: testo, immagini, codice, musica.</li>
+                <li><strong>Sistemi esperti</strong> — Filtri antispam, sistemi di frode bancaria, diagnostica automatica.</li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-llm">
+              <h2>🧠 Cosa sono gli LLM?</h2>
+              <p>LLM sta per <strong>Large Language Model</strong> — Modello Linguistico di Grandi Dimensioni. Sono i modelli alla base di ChatGPT, Claude, Gemini e simili.</p>
+              <p>Sono reti neurali addestrate su enormi quantità di testo (praticamente tutto internet, libri, articoli scientifici) per capire e generare linguaggio umano.</p>
+
+              <div class="callout callout-tip">
+                ✅ <strong>In termini semplici:</strong> Un LLM ha "letto" miliardi di testi e ha imparato i pattern del linguaggio umano: grammatica, fatti, ragionamento, stili di scrittura.
+              </div>
+
+              <p>I modelli più importanti oggi:</p>
+              <ul>
+                <li><strong>GPT-4 / GPT-4o</strong> (OpenAI) — il più famoso, alla base di ChatGPT</li>
+                <li><strong>Claude 3.5 / 4</strong> (Anthropic) — eccellente per ragionamento e codice, noto per la sicurezza</li>
+                <li><strong>Gemini 1.5 / 2</strong> (Google) — integrato in tutti i prodotti Google</li>
+                <li><strong>Llama 3</strong> (Meta) — open source, scaricabile e usabile localmente gratis</li>
+                <li><strong>Mistral</strong> (Mistral AI) — modello europeo efficiente e open source</li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-come-funziona">
+              <h2>⚙️ Come funziona un LLM (senza formule)</h2>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <h3>Tokenizzazione</h3>
+                    <p>Il testo viene spezzato in "token" (pezzi di parole). "intelligenza" diventa 2-3 token. Il modello lavora con numeri, non parole.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <h3>Attention (Trasformatori)</h3>
+                    <p>L'architettura Transformer permette al modello di capire le relazioni tra le parole in una frase, indipendentemente dalla distanza. "Il gatto che inseguivo <em>era</em> veloce" — sa che "era" si riferisce al gatto.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <h3>Predizione del prossimo token</h3>
+                    <p>Il modello genera testo prevedendo un token alla volta: dato "Il cielo è", qual è la parola più probabile? "azzurro", "blu", "nuvoloso"...</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">4</div>
+                  <div class="step-content">
+                    <h3>Training e miliardi di parametri</h3>
+                    <p>GPT-4 ha ~1 trilione di parametri (pesi numerici). Il training ha richiesto mesi su migliaia di GPU e centinaia di milioni di dollari.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section" id="s-parametri">
+              <h2>🎛️ Parametri che controllano il comportamento</h2>
+              <ul>
+                <li><strong>Temperature (0–1)</strong> — quanto è "creativo" il modello. 0 = deterministico e preciso, 1 = creativo e imprevedibile. Per codice usa 0-0.3, per testi creativi 0.7-1.</li>
+                <li><strong>Max tokens</strong> — lunghezza massima della risposta. 1 token ≈ 0.75 parole in inglese, ~0.5 parole in italiano.</li>
+                <li><strong>Top-p / Top-k</strong> — filtri avanzati sulla distribuzione di probabilità dei token. Di solito non serve toccarli.</li>
+                <li><strong>Context window</strong> — quanti token il modello "vede" in una volta. Claude 3.5 ha 200.000 token (≈150.000 parole — quasi un romanzo intero).</li>
+              </ul>
+
+              <div class="code-block">
+                <div class="code-header"><span class="code-lang">PYTHON — Temperatura in pratica</span><button class="copy-btn">Copia</button></div>
+                <pre><span class="cmt"># Temperature bassa → risposta precisa, meno variabile</span>
+client.messages.create(
+    model=<span class="str">"claude-sonnet-4-6"</span>,
+    max_tokens=<span class="num">256</span>,
+    temperature=<span class="num">0.1</span>,  <span class="cmt"># ideale per codice, dati, calcoli</span>
+    messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: <span class="str">"Scrivi una funzione Python per ordinare una lista"</span>}]
+)
+
+<span class="cmt"># Temperature alta → più creativo e vario</span>
+client.messages.create(
+    model=<span class="str">"claude-sonnet-4-6"</span>,
+    max_tokens=<span class="num">512</span>,
+    temperature=<span class="num">0.9</span>,  <span class="cmt"># ideale per brainstorming, storie, marketing</span>
+    messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: <span class="str">"Inventa un nome per la mia startup AI"</span>}]
+)</pre>
+              </div>
+            </div>
+
+            <div class="section" id="s-limiti">
+              <h2>⚠️ Limiti importanti da conoscere</h2>
+              <ul>
+                <li><strong>Allucinazioni</strong> — il modello può inventare fatti con assoluta sicurezza. Verifica sempre informazioni critiche da fonti esterne.</li>
+                <li><strong>Knowledge cutoff</strong> — i modelli hanno una data limite di training. Non conoscono eventi recenti (a meno di strumenti di ricerca web).</li>
+                <li><strong>Non "capisce" davvero</strong> — è un predittore di token statisticamente sofisticato, non un essere cosciente. Non ha opinioni reali.</li>
+                <li><strong>Bias</strong> — riflette i bias presenti nei dati di training (internet). Può essere più accurato su certi linguaggi/culture che su altri.</li>
+                <li><strong>Costi di inferenza</strong> — ogni token generato ha un costo computazionale. I modelli più grandi costano di più.</li>
+              </ul>
+              <div class="callout callout-warning">⚠️ <strong>Regola d'oro:</strong> Non fidarti mai ciecamente di un LLM per decisioni importanti (mediche, legali, finanziarie). Usalo come assistente intelligente, non come oracolo.</div>
+            </div>
+
+            <div class="section" id="s-prossimi">
+              <h2>🚀 Dove andare da qui</h2>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <h3>Esplora i tool AI</h3>
+                    <p>Inizia con ChatGPT o Claude — prova a fare domande complesse e osserva come ragionano. Leggi la prossima guida sui tool.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <h3>Impara il prompting</h3>
+                    <p>Il modo in cui fai una domanda cambia drasticamente la qualità della risposta. Leggi la nostra guida sul prompt engineering.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <h3>Integra un'API</h3>
+                    <p>Se sai programmare, integrare un LLM nelle tue app è sorprendentemente semplice. Guarda la guida sulle API AI.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="comments-section" style="margin-top:2rem">
+            <h2>💬 Commenti</h2>
+            <div class="comment-form">
+              <form id="comment-form">
+                <textarea id="comment-text" placeholder="Scrivi un commento o una domanda..."></textarea>
+                <div class="comment-form-footer">
+                  <span class="comment-login-note" id="comment-login-note"></span>
+                  <button type="submit" class="submit-comment" id="comment-submit">Pubblica</button>
+                </div>
+              </form>
+            </div>
+            <div class="comments-list" id="comments-list"></div>
+          </div>
+        </div>
+
+        <aside class="guide-toc">
+          <div class="toc-title">In questa guida</div>
+          <ul class="toc-list">
+            <li><a href="#s-ai">Cos'è l'AI</a></li>
+            <li><a href="#s-tipi">Tipi di AI</a></li>
+            <li><a href="#s-llm">Cosa sono gli LLM</a></li>
+            <li><a href="#s-come-funziona">Come funziona</a></li>
+            <li><a href="#s-parametri">Parametri</a></li>
+            <li><a href="#s-limiti">Limiti</a></li>
+            <li><a href="#s-prossimi">Prossimi passi</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+    <footer><span>AI Guide — Contenuti gratuiti 🇮🇹</span><span>© 2025</span></footer>
+  </div>
+</div>
+
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h2>Benvenuto</h2><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login" onclick="switchTab('login')">Accedi</button>
+      <button class="modal-tab" data-tab="register" onclick="switchTab('register')">Registrati</button>
+    </div>
+    <div class="modal-panel" data-panel="login">
+      <div class="form-group"><label>Email</label><input id="auth-email" type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password</label><input id="auth-pass" type="password" placeholder="••••••••"></div>
+      <p class="form-error" id="auth-error"></p>
+      <button class="form-submit" id="auth-submit" onclick="handleAuth('login')">Accedi</button>
+    </div>
+    <div class="modal-panel" data-panel="register" style="display:none">
+      <div class="form-group"><label>Email</label><input id="auth-email" type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password (min 8 caratteri)</label><input id="auth-pass" type="password" placeholder="••••••••"></div>
+      <p class="form-error" id="auth-error"></p>
+      <button class="form-submit" id="auth-submit" onclick="handleAuth('register')">Registrati</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderSidebar('intro');
+  const user = getUser();
+  const authBtn = document.getElementById('topbar-auth-btn');
+  if (user && authBtn) { authBtn.textContent = user.email.split('@')[0]; authBtn.onclick = () => { clearAuth(); location.reload(); }; }
+  initFavorite('intro');
+  initComments('intro');
+});
+</script>
+</body>
+</html>
