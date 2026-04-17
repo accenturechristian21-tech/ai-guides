@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Come scrivere un Prompt efficace — AI Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="reading-progress"></div>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="index.html">Home</a><span class="sep"> / </span>
+          <a href="archive.html">Guide</a><span class="sep"> / </span>
+          <span class="current">Prompt Engineering</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn btn-ghost" onclick="openModal('login')" id="topbar-auth-btn">Accedi</button>
+      </div>
+    </header>
+
+    <main class="page page-narrow">
+      <div class="guide-layout">
+        <div>
+          <div class="guide-header">
+            <a href="archive.html" class="back-link">← Tutte le guide</a>
+            <h1>Come scrivere un <span>Prompt efficace</span></h1>
+            <div class="guide-meta-bar">
+              <span class="meta-pill">✍️ Prompt</span>
+              <span class="meta-pill">⏱ 7 min</span>
+              <span class="meta-pill">🎯 Base</span>
+              <button class="fav-btn" id="fav-btn">☆ Salva</button>
+            </div>
+          </div>
+
+          <div class="article">
+
+            <div class="section" id="s-intro">
+              <h2>✍️ Perché il prompt conta?</h2>
+              <p>La stessa AI con prompt diversi produce risultati completamente diversi — dalla spazzatura all'eccellenza. Il <strong>prompt engineering</strong> è l'arte di comunicare efficacemente con i modelli AI.</p>
+              <div class="callout callout-info">💡 Regola d'oro: più contesto e precisione dai, migliore è la risposta. Tratta l'AI come un collaboratore intelligente che non conosce il tuo progetto.</div>
+            </div>
+
+            <div class="section" id="s-esempi">
+              <h2>❌ vs ✅ Esempi concreti</h2>
+              <div class="code-block">
+                <div class="code-header"><span class="code-lang">PROMPT PESSIMO</span><button class="copy-btn">Copia</button></div>
+                <pre>Scrivi del codice Python.</pre>
+              </div>
+              <div class="code-block">
+                <div class="code-header"><span class="code-lang">PROMPT OTTIMO</span><button class="copy-btn">Copia</button></div>
+                <pre>Scrivi una funzione Python che:
+- Accetta una lista di dizionari con chiavi "nome" e "età"
+- Filtra le persone con età > 18
+- Ordina per nome alfabetico
+
+Requisiti: type hints, docstring, gestisci lista vuota, Python 3.10+
+
+Input:  [{"nome": "Luca", "età": 25}, {"nome": "Anna", "età": 16}]
+Output: [{"nome": "Luca", "età": 25}]</pre>
+              </div>
+            </div>
+
+            <div class="section" id="s-struttura">
+              <h2>🏗️ La struttura di un prompt perfetto</h2>
+              <div class="steps">
+                <div class="step"><div class="step-num">1</div><div class="step-content"><h3>Ruolo</h3><p>"Sei un senior developer con 10 anni di esperienza..." — definire un ruolo migliora qualità e tono.</p></div></div>
+                <div class="step"><div class="step-num">2</div><div class="step-content"><h3>Contesto</h3><p>Spiega il problema, i vincoli, il progetto. Più contesto = risposta più pertinente.</p></div></div>
+                <div class="step"><div class="step-num">3</div><div class="step-content"><h3>Task</h3><p>Verbi di azione chiari: "scrivi", "analizza", "elenca", "trasforma".</p></div></div>
+                <div class="step"><div class="step-num">4</div><div class="step-content"><h3>Formato output</h3><p>Specifica: lista, JSON, markdown, lunghezza massima, lingua, tono.</p></div></div>
+                <div class="step"><div class="step-num">5</div><div class="step-content"><h3>Esempi</h3><p>1-3 esempi input/output — è la tecnica più efficace per guidare il modello.</p></div></div>
+              </div>
+            </div>
+
+            <div class="section" id="s-tecniche">
+              <h2>🎯 Le 5 tecniche più potenti</h2>
+
+              <p><strong>1. Few-shot — fornisci esempi:</strong></p>
+              <div class="code-block">
+                <div class="code-header"><span class="code-lang">ESEMPIO</span><button class="copy-btn">Copia</button></div>
+                <pre>Frase: "Il prodotto è fantastico!" → POSITIVO
+Frase: "Pessimo servizio clienti"  → NEGATIVO
+Frase: "L'ordine è arrivato"       → [?]</pre>
+              </div>
+
+              <p><strong>2. Chain of Thought — pensa ad alta voce:</strong></p>
+              <div class="code-block">
+                <div class="code-header"><span class="code-lang">ESEMPIO</span><button class="copy-btn">Copia</button></div>
+                <pre>Risolvi passo per passo prima di rispondere:
+3 casse × 12 bottiglie, regalo 1/4 del totale. Quante restano?</pre>
+              </div>
+
+              <p><strong>3. Output strutturato:</strong></p>
+              <div class="code-block">
+                <div class="code-header"><span class="code-lang">ESEMPIO</span><button class="copy-btn">Copia</button></div>
+                <pre>Rispondi SOLO con JSON valido:
+{
+  "sentiment": "positivo|negativo|neutro",
+  "score": 0.0-1.0,
+  "parole_chiave": ["..."]
+}
+
+Testo: "Il servizio era lento ma il cibo eccellente."</pre>
+              </div>
+
+              <p><strong>4. Vincoli negativi — dì cosa NON fare:</strong></p>
+              <div class="code-block">
+                <div class="code-header"><span class="code-lang">ESEMPIO</span><button class="copy-btn">Copia</button></div>
+                <pre>Scrivi una bio LinkedIn.
+NON usare: "appassionato di", "orientato ai risultati"
+NON usare prima persona
+USA: terza persona, dati concreti, max 3 paragrafi</pre>
+              </div>
+
+              <p><strong>5. System prompt per app:</strong></p>
+              <div class="code-block">
+                <div class="code-header"><span class="code-lang">PYTHON</span><button class="copy-btn">Copia</button></div>
+                <pre>SYSTEM = <span class="str">"""
+Sei l'assistente di TechStore Italia.
+- Rispondi SOLO su prodotti, ordini e resi TechStore
+- Tono professionale ma cordiale, sempre in italiano
+- Resi: 30 giorni con scontrino
+- Per domande fuori ambito: "Posso aiutarti solo con TechStore"
+- Max 3 paragrafi, termina con "Posso aiutarti con altro?"
+"""</span>
+
+client.messages.<span class="fn">create</span>(
+    model=<span class="str">"claude-sonnet-4-6"</span>,
+    system=SYSTEM,
+    messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: domanda}]
+)</pre>
+              </div>
+            </div>
+
+            <div class="section" id="s-errori">
+              <h2>⚠️ Errori da evitare</h2>
+              <ul>
+                <li><strong>Prompt troppo vago</strong> — specifica sempre cosa, come, in quale linguaggio</li>
+                <li><strong>Troppe istruzioni insieme</strong> — spezza task complessi in più chiamate</li>
+                <li><strong>Formato non specificato</strong> — se ti serve JSON o Markdown, dillo</li>
+                <li><strong>Nessun contesto</strong> — fornisci codice esistente, versione linguaggio, vincoli</li>
+                <li><strong>Non iterare</strong> — raffina il prompt basandoti sulla risposta ricevuta</li>
+              </ul>
+            </div>
+
+          </div>
+
+          <div class="comments-section" style="margin-top:2rem">
+            <h2>💬 Commenti</h2>
+            <div class="comment-form">
+              <form id="comment-form">
+                <textarea id="comment-text" placeholder="Scrivi un commento..."></textarea>
+                <div class="comment-form-footer">
+                  <span class="comment-login-note" id="comment-login-note"></span>
+                  <button type="submit" class="submit-comment" id="comment-submit">Pubblica</button>
+                </div>
+              </form>
+            </div>
+            <div class="comments-list" id="comments-list"></div>
+          </div>
+        </div>
+
+        <aside class="guide-toc">
+          <div class="toc-title">In questa guida</div>
+          <ul class="toc-list">
+            <li><a href="#s-intro">Perché conta</a></li>
+            <li><a href="#s-esempi">Esempi ❌ vs ✅</a></li>
+            <li><a href="#s-struttura">Struttura ideale</a></li>
+            <li><a href="#s-tecniche">5 tecniche</a></li>
+            <li><a href="#s-errori">Errori comuni</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+
+    <footer><span>AI Guide — Contenuti gratuiti 🇮🇹</span><span>© 2025</span></footer>
+  </div>
+</div>
+
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h2>Benvenuto</h2><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login" onclick="switchTab('login')">Accedi</button>
+      <button class="modal-tab" data-tab="register" onclick="switchTab('register')">Registrati</button>
+    </div>
+    <div class="modal-panel" data-panel="login">
+      <div class="form-group"><label>Email</label><input id="auth-email" type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password</label><input id="auth-pass" type="password" placeholder="••••••••"></div>
+      <p class="form-error" id="auth-error"></p>
+      <button class="form-submit" id="auth-submit" onclick="handleAuth('login')">Accedi</button>
+    </div>
+    <div class="modal-panel" data-panel="register" style="display:none">
+      <div class="form-group"><label>Email</label><input id="auth-email" type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password (min 8 caratteri)</label><input id="auth-pass" type="password" placeholder="••••••••"></div>
+      <p class="form-error" id="auth-error"></p>
+      <button class="form-submit" id="auth-submit" onclick="handleAuth('register')">Registrati</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderSidebar('prompt');
+  const user = getUser();
+  const authBtn = document.getElementById('topbar-auth-btn');
+  if (user && authBtn) { authBtn.textContent = user.email.split('@')[0]; authBtn.onclick = () => { clearAuth(); location.reload(); }; }
+  initFavorite('prompt');
+  initComments('prompt');
+});
+</script>
+</body>
+</html>

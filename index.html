@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Guide — Impara a usare l'intelligenza artificiale</title>
+  <meta name="description" content="Guide pratiche su agenti AI, API e prompt engineering.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="topbar-breadcrumb">
+          <span class="current">Home</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn btn-ghost" onclick="openModal('login')" id="topbar-auth-btn">Accedi</button>
+        <button class="topbar-btn btn-primary" onclick="openModal('register')">Inizia gratis</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="home-hero">
+        <div class="hero-badge">✦ Guide gratuite sull'AI</div>
+        <h1>Padroneggia<br><span class="grad">l'intelligenza artificiale</span></h1>
+        <p>Guide pratiche per sviluppatori e curiosi. Niente teoria — solo esempi concreti e codice pronto all'uso.</p>
+        <div class="hero-actions">
+          <a href="guida-agente.html" class="hero-btn hero-btn-primary">Inizia a leggere →</a>
+          <a href="archive.html" class="hero-btn hero-btn-outline">Tutte le guide</a>
+        </div>
+      </section>
+
+      <div class="section-header">
+        <h2>📖 Guide recenti</h2>
+        <a href="archive.html">Vedi tutte →</a>
+      </div>
+
+      <div class="guides-grid" id="guides-grid"></div>
+
+    </main>
+
+    <footer>
+      <span>AI Guide — Contenuti gratuiti sull'intelligenza artificiale 🇮🇹</span>
+      <span>© 2025</span>
+    </footer>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Benvenuto</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login" onclick="switchTab('login')">Accedi</button>
+      <button class="modal-tab" data-tab="register" onclick="switchTab('register')">Registrati</button>
+    </div>
+    <div class="modal-panel" data-panel="login">
+      <div class="form-group">
+        <label>Email</label>
+        <input id="auth-email" type="email" placeholder="tu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input id="auth-pass" type="password" placeholder="••••••••">
+      </div>
+      <p class="form-error" id="auth-error"></p>
+      <button class="form-submit" id="auth-submit" onclick="handleAuth('login')">Accedi</button>
+    </div>
+    <div class="modal-panel" data-panel="register" style="display:none">
+      <div class="form-group">
+        <label>Email</label>
+        <input id="auth-email" type="email" placeholder="tu@email.com">
+      </div>
+      <div class="form-group">
+        <label>Password (min 8 caratteri)</label>
+        <input id="auth-pass" type="password" placeholder="••••••••">
+      </div>
+      <p class="form-error" id="auth-error"></p>
+      <button class="form-submit" id="auth-submit" onclick="handleAuth('register')">Registrati</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderSidebar('home');
+
+  // Aggiorna topbar se loggato
+  const user = getUser();
+  const authBtn = document.getElementById('topbar-auth-btn');
+  if (user && authBtn) {
+    authBtn.textContent = user.email.split('@')[0];
+    authBtn.onclick = () => { clearAuth(); location.reload(); };
+  }
+
+  // Render guide cards
+  const grid = document.getElementById('guides-grid');
+  if (grid) {
+    grid.innerHTML = GUIDES.map(g => `
+      <a href="${g.file}" class="guide-card">
+        <div class="card-top">
+          <div class="card-icon ${g.iconClass}">${g.icon}</div>
+          <span class="card-tag ${g.tagClass}">${g.tag}</span>
+        </div>
+        <h3>${g.title}</h3>
+        <p>${g.desc}</p>
+        <div class="card-footer">
+          <div class="card-meta">
+            <span>⏱ ${g.readTime}</span>
+            <span>🎯 ${g.level}</span>
+          </div>
+          <span class="card-arrow">→</span>
+        </div>
+      </a>`).join('');
+  }
+});
+</script>
+</body>
+</html>
