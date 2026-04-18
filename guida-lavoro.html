@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI nel lavoro quotidiano — AI Guide</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="reading-progress"></div>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="index.html">Home</a><span class="sep"> / </span>
+          <a href="archive.html">Guide</a><span class="sep"> / </span>
+          <span class="current">AI nel lavoro</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn btn-ghost" onclick="openModal('login')" id="topbar-auth-btn">Accedi</button>
+      </div>
+    </header>
+
+    <main class="page page-narrow">
+      <div class="guide-layout">
+        <div>
+          <div class="guide-header">
+            <a href="archive.html" class="back-link">← Tutte le guide</a>
+            <h1>AI nel <span>lavoro quotidiano</span></h1>
+            <div class="guide-meta-bar">
+              <span class="meta-pill">💼 Produttività</span>
+              <span class="meta-pill">⏱ 8 min</span>
+              <span class="meta-pill">🎯 Base</span>
+              <button class="fav-btn" id="fav-btn">☆ Salva</button>
+            </div>
+          </div>
+
+          <div class="article">
+
+            <div class="section" id="s-intro">
+              <h2>🚀 Perché l'AI cambia il modo di lavorare</h2>
+              <p>L'AI non sostituisce i lavoratori: potenzia quelli che la usano bene. Chi impara a usarla oggi avrà un vantaggio concreto nei prossimi anni — non perché farà meno lavoro, ma perché ne farà di più e di qualità superiore.</p>
+              <p>Non serve essere sviluppatori. ChatGPT e Claude sono strumenti conversazionali: ci parli come parleresti a un collega molto capace. Il trucco è sapere <em>quando</em> e <em>come</em> coinvolgerli.</p>
+              <div class="callout callout-info">
+                💡 <strong>Concetto chiave:</strong> L'AI eccelle nei task ripetitivi, nella sintesi di grandi quantità di testo e nella generazione di prime bozze. Tu apporti il giudizio critico, il contesto aziendale e la relazione con le persone.
+              </div>
+            </div>
+
+            <div class="section" id="s-testi">
+              <h2>✍️ Per chi lavora con i testi</h2>
+              <p>Copywriter, marketer, giornalisti, avvocati, consulenti — chiunque produca testi può usare l'AI per accelerare senza perdere la propria voce.</p>
+              <ul>
+                <li><strong>Prime bozze</strong> — "Scrivi una prima bozza di email commerciale per proporre il nostro software di HR a una PMI manifatturiera". Poi modifichi e personalizzi.</li>
+                <li><strong>Varianti A/B</strong> — "Scrivi 5 versioni dell'oggetto di questa email con toni diversi: formale, amichevole, urgente, curioso, diretto."</li>
+                <li><strong>Sintesi di documenti</strong> — Incolla un contratto da 40 pagine e chiedi "Riassumi le clausole principali e segnala eventuali rischi."</li>
+                <li><strong>Traduzione e adattamento</strong> — Non solo traduzione letterale, ma "Adatta questo testo per il mercato tedesco, tenendo conto delle differenze culturali."</li>
+                <li><strong>Revisione e tono</strong> — "Riscrivi questo paragrafo in modo più conciso e professionale, mantenendo il significato."</li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-dev">
+              <h2>💻 Per sviluppatori e team tecnici</h2>
+              <p>L'AI è già parte integrante del flusso di lavoro dei migliori sviluppatori. Ecco come usarla concretamente:</p>
+              <ul>
+                <li><strong>Code review automatica</strong> — Incolla il tuo codice e chiedi "Trova bug, problemi di performance e violazioni delle best practice."</li>
+                <li><strong>Generazione di test</strong> — "Scrivi unit test per questa funzione Python coprendo i casi limite."</li>
+                <li><strong>Documentazione</strong> — "Genera la docstring per questa classe seguendo lo stile Google Python Style Guide."</li>
+                <li><strong>Debug assistito</strong> — Incolla l'errore + il codice: "Questo è il traceback che ottengo. Dove sta il problema?"</li>
+                <li><strong>Refactoring guidato</strong> — "Refactorizza questo codice per renderlo più leggibile e testabile, senza cambiare il comportamento."</li>
+              </ul>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-lang">PROMPT — Debug assistito</span>
+                  <button class="copy-btn">Copia</button>
+                </div>
+                <pre><span class="cmt"># Struttura ideale per chiedere aiuto su un bug:</span>
+
+<span class="str">"""
+Contesto: sto sviluppando un'API REST in FastAPI.
+Problema: questa funzione lancia un KeyError inaspettato.
+Codice:
+
+[incolla il codice]
+
+Traceback:
+
+[incolla l'errore completo]
+
+Ho già provato: controllare che la chiave esista con .get()
+ma il problema persiste. Dove sbaglio?
+"""</span></pre>
+              </div>
+            </div>
+
+            <div class="section" id="s-manager">
+              <h2>📊 Per manager e team leader</h2>
+              <p>La gestione del team genera tonnellate di testo ripetitivo. L'AI può gestirne gran parte.</p>
+              <ul>
+                <li><strong>Sintesi di riunioni</strong> — Incolla la trascrizione di una call e chiedi "Estrai: decisioni prese, action item con responsabile e scadenza, punti aperti."</li>
+                <li><strong>Report per il management</strong> — "Trasforma questi dati grezzi in un executive summary di una pagina per il CDA."</li>
+                <li><strong>Feedback strutturato</strong> — "Ho queste note su un collaboratore. Aiutami a strutturarle in un feedback costruttivo e motivante per la performance review."</li>
+                <li><strong>Job description</strong> — "Scrivi una job description per un Senior Backend Developer in una startup fintech, con attenzione alla cultura aziendale."</li>
+                <li><strong>OKR e obiettivi</strong> — "Ho questo obiettivo di business. Aiutami a tradurlo in OKR misurabili per il prossimo trimestre."</li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-creativi">
+              <h2>🎨 Per creativi e designer</h2>
+              <p>Contrariamente a quanto si teme, l'AI non uccide la creatività: la amplifica togliendo le parti più meccaniche del processo creativo.</p>
+              <ul>
+                <li><strong>Brainstorming accelerato</strong> — "Dammi 20 idee di campagna per lanciare un energy drink vegano rivolto ai gamer. Sii originale e non banale."</li>
+                <li><strong>Concept writing</strong> — "Scrivi il concept creativo per un brand di moda sostenibile: vision, tone of voice, key messages, visual direction."</li>
+                <li><strong>Brief per illustratori/fotografi</strong> — "Trasforma questo concept in un brief dettagliato per un fotografo commerciale."</li>
+                <li><strong>Naming e claim</strong> — "Proponi 15 nomi per una app di meditazione per professionisti. Devono essere brevi, memorabili e internazionali."</li>
+                <li><strong>Social media calendar</strong> — "Crea un piano editoriale di 30 giorni per LinkedIn di un'agenzia di HR, con topic e CTA."</li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-flusso">
+              <h2>⚙️ Come integrare l'AI nel tuo flusso</h2>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <h3>Identifica i task ripetitivi</h3>
+                    <p>Tieni traccia per una settimana di tutto quello che fai. Evidenzia i task che ripeti spesso e che non richiedono giudizio umano unico. Quelli sono i candidati perfetti per l'AI.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <h3>Crea i tuoi prompt template</h3>
+                    <p>Non reinventare la ruota ogni volta. Se hai trovato un prompt che funziona per le email di follow-up, salvalo. Costruisci la tua libreria personale di prompt riutilizzabili.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <h3>Verifica sempre l'output</h3>
+                    <p>L'AI può allucinare fatti, sbagliare numeri, perdere sfumature di contesto. Non mandare mai un testo generato senza averlo letto e validato. Sei tu il responsabile finale.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">4</div>
+                  <div class="step-content">
+                    <h3>Itera e migliora</h3>
+                    <p>Il primo risultato raramente è il migliore. Tratta l'AI come un collaboratore con cui dialogare: dai feedback, chiedi varianti, affina finché non sei soddisfatto.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="section" id="s-limiti">
+              <h2>⚠️ Cosa l'AI non può fare per te</h2>
+              <ul>
+                <li><strong>Sostituire il contesto aziendale</strong> — Non conosce la tua azienda, i tuoi clienti, la tua storia. Devi fornire sempre il contesto rilevante nel prompt.</li>
+                <li><strong>Prendere decisioni strategiche</strong> — Può supportare l'analisi, ma il giudizio finale su cosa fare appartiene a te.</li>
+                <li><strong>Garantire l'accuratezza dei fatti</strong> — Per dati, statistiche, citazioni: verifica sempre su fonti primarie.</li>
+                <li><strong>Gestire relazioni umane</strong> — Una conversazione difficile con un collaboratore non si delega all'AI.</li>
+              </ul>
+              <div class="callout callout-warning">
+                ⚠️ <strong>Attenzione ai dati sensibili:</strong> Non inserire mai in prompt di chatbot pubblici dati personali di clienti, codice proprietario segreto o informazioni riservate dell'azienda. Leggi le policy di utilizzo del tool che stai usando.
+              </div>
+            </div>
+
+          </div>
+
+          <div class="comments-section" style="margin-top:2rem">
+            <h2>💬 Commenti</h2>
+            <div class="comment-form">
+              <form id="comment-form">
+                <textarea id="comment-text" placeholder="Scrivi un commento o una domanda..."></textarea>
+                <div class="comment-form-footer">
+                  <span class="comment-login-note" id="comment-login-note"></span>
+                  <button type="submit" class="submit-comment" id="comment-submit">Pubblica</button>
+                </div>
+              </form>
+            </div>
+            <div class="comments-list" id="comments-list"></div>
+          </div>
+        </div>
+
+        <aside class="guide-toc">
+          <div class="toc-title">In questa guida</div>
+          <ul class="toc-list">
+            <li><a href="#s-intro">Perché cambia il lavoro</a></li>
+            <li><a href="#s-testi">Per chi lavora con testi</a></li>
+            <li><a href="#s-dev">Per sviluppatori</a></li>
+            <li><a href="#s-manager">Per manager</a></li>
+            <li><a href="#s-creativi">Per creativi</a></li>
+            <li><a href="#s-flusso">Integrare nel flusso</a></li>
+            <li><a href="#s-limiti">Limiti</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+    <footer><span>AI Guide — Contenuti gratuiti 🇮🇹</span><span>© 2026</span></footer>
+  </div>
+</div>
+
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h2>Benvenuto</h2><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login" onclick="switchTab('login')">Accedi</button>
+      <button class="modal-tab" data-tab="register" onclick="switchTab('register')">Registrati</button>
+    </div>
+    <div class="modal-panel" data-panel="login">
+      <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <p class="form-error"></p>
+      <button class="form-submit" onclick="handleAuth('login')">Accedi</button>
+    </div>
+    <div class="modal-panel" data-panel="register" style="display:none">
+      <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password (min 8 caratteri)</label><input type="password" placeholder="••••••••"></div>
+      <p class="form-error"></p>
+      <button class="form-submit" onclick="handleAuth('register')">Registrati</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderSidebar('lavoro');
+  const user = getUser();
+  const authBtn = document.getElementById('topbar-auth-btn');
+  if (user && authBtn) { authBtn.textContent = user.email.split('@')[0]; authBtn.onclick = () => { clearAuth(); location.reload(); }; }
+  initFavorite('lavoro');
+  initComments('lavoro');
+});
+</script>
+</body>
+</html>

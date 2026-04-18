@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPT vs Claude vs Gemini — AI Guide</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="reading-progress"></div>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="index.html">Home</a><span class="sep"> / </span>
+          <a href="archive.html">Guide</a><span class="sep"> / </span>
+          <span class="current">Confronto modelli</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn btn-ghost" onclick="openModal('login')" id="topbar-auth-btn">Accedi</button>
+      </div>
+    </header>
+
+    <main class="page page-narrow">
+      <div class="guide-layout">
+        <div>
+          <div class="guide-header">
+            <a href="archive.html" class="back-link">← Tutte le guide</a>
+            <h1>GPT vs Claude vs Gemini: <span>quale scegliere</span></h1>
+            <div class="guide-meta-bar">
+              <span class="meta-pill">⚖️ Confronto</span>
+              <span class="meta-pill">⏱ 7 min</span>
+              <span class="meta-pill">🎯 Base</span>
+              <button class="fav-btn" id="fav-btn">☆ Salva</button>
+            </div>
+          </div>
+
+          <div class="article">
+
+            <div class="section" id="s-panoramica">
+              <h2>🗺️ Il mercato dei modelli nel 2025</h2>
+              <p>Nel 2025 esistono decine di modelli AI, ma in pratica la scelta per la maggior parte degli utenti si riduce a tre grandi player: OpenAI (GPT), Anthropic (Claude) e Google (Gemini). Ognuno ha punti di forza e debolezze distinti — non esiste "il migliore in assoluto".</p>
+              <div class="callout callout-info">
+                💡 <strong>Come leggere questo confronto:</strong> I benchmark cambiano ogni mese. Questa guida si concentra sulle <em>caratteristiche stabili</em> di ogni modello — quei tratti che rimangono consistenti indipendentemente dalla versione.
+              </div>
+            </div>
+
+            <div class="section" id="s-gpt">
+              <h2>🟢 GPT-4o (OpenAI)</h2>
+              <p><strong>Il più diffuso al mondo.</strong> ChatGPT ha oltre 200 milioni di utenti attivi. GPT-4o è il modello multimodale di punta: vede immagini, sente audio, genera codice, naviga il web.</p>
+              <ul>
+                <li><strong>Punti di forza:</strong> Ecosistema vastissimo (plugin, integrazioni, GPT personalizzati), ottimo per uso generale, web search in tempo reale inclusa, multimodalità avanzata.</li>
+                <li><strong>Punti di debolezza:</strong> Può essere più "creativo" del dovuto (allucinazioni più frequenti rispetto a Claude), contesto window più piccolo (128k token nella versione standard).</li>
+                <li><strong>Ideale per:</strong> Uso quotidiano generico, utenti che vogliono un'unica piattaforma per tutto, integrazione con DALL-E per immagini, chi usa già l'ecosistema Microsoft.</li>
+                <li><strong>Prezzo:</strong> Piano gratuito (GPT-4o mini), ChatGPT Plus a $20/mese (GPT-4o completo), API da $2.50 per milione di token input.</li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-claude">
+              <h2>🟣 Claude 3.5 / 4 (Anthropic)</h2>
+              <p><strong>Il più capace per testi lunghi e ragionamento.</strong> Anthropic è fondata da ex-ricercatori di OpenAI con un focus specifico sulla sicurezza AI. Claude è noto per risposte più strutturate, oneste e meno "servili".</p>
+              <ul>
+                <li><strong>Punti di forza:</strong> Context window enorme (200k token — puoi incollare libri interi), ragionamento molto accurato, codice di alta qualità, meno allucinazioni, risponde "non lo so" quando non sa.</li>
+                <li><strong>Punti di debolezza:</strong> Nessuna web search nativa nel piano base, meno plugin/integrazioni rispetto a ChatGPT, non ancora multimodale per audio.</li>
+                <li><strong>Ideale per:</strong> Analisi di documenti lunghi, coding professionale, scrittura che richiede accuratezza, task dove la qualità conta più della velocità.</li>
+                <li><strong>Prezzo:</strong> Piano gratuito disponibile, Claude Pro a $20/mese, API da $3 per milione di token input (Sonnet).</li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-gemini">
+              <h2>🔵 Gemini 1.5 / 2 (Google)</h2>
+              <p><strong>Il più integrato nell'ecosistema Google.</strong> Se usi Gmail, Docs, Drive, Meet — Gemini è già dentro. Google ha anche il vantaggio di avere dati aggiornati in tempo reale grazie alla sua infrastruttura di ricerca.</p>
+              <ul>
+                <li><strong>Punti di forza:</strong> Context window da 1 milione di token (Gemini 1.5 Pro), integrazione nativa con tutto Google Workspace, ottimo per analisi di video e audio lunghi, Google Search integrata.</li>
+                <li><strong>Punti di debolezza:</strong> Qualità del testo generato leggermente inferiore per task creativi complessi, esperienza utente ancora in evoluzione, meno personalizzabile.</li>
+                <li><strong>Ideale per:</strong> Chi vive nell'ecosistema Google, analisi di contenuti multimediali lunghi, ricerca web avanzata, utenti enterprise su Google Workspace.</li>
+                <li><strong>Prezzo:</strong> Piano gratuito, Google One AI Premium a $19.99/mese, API da $1.25 per milione di token (Gemini 1.5 Flash).</li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-opensource">
+              <h2>🔓 Modelli open source: Llama e Mistral</h2>
+              <p>Per chi ha esigenze di privacy totale o vuole evitare costi API, esistono modelli open source scaricabili e usabili in locale.</p>
+              <ul>
+                <li><strong>Llama 3.1 / 3.3 (Meta)</strong> — Il più capace open source. Llama 3.3 70B è competitivo con GPT-4o per molti task. Gratuito, scaricabile, nessun dato inviato a server esterni. Richiede hardware decente (GPU da 24GB+ per il modello grande).</li>
+                <li><strong>Mistral Large (Mistral AI)</strong> — Modello europeo (francese), efficiente, ottimo per italiano e lingue europee. Disponibile sia open source che via API a costi contenuti.</li>
+                <li><strong>Ollama</strong> — Strumento per eseguire modelli localmente su Mac/Linux con un solo comando. Interfaccia semplice per provare Llama, Mistral, Gemma e altri.</li>
+              </ul>
+              <div class="callout callout-tip">
+                ✅ <strong>Quando scegliere un modello locale:</strong> dati sensibili che non possono lasciare la tua rete, uso aziendale con requisiti di compliance, budget zero per API.
+              </div>
+            </div>
+
+            <div class="section" id="s-confronto">
+              <h2>📊 Schema rapido di confronto</h2>
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-lang">CONFRONTO — Quando usare quale</span>
+                  <button class="copy-btn">Copia</button>
+                </div>
+                <pre><span class="cmt">Analisi documento lungo (>50 pagine)  →  Claude</span>
+<span class="cmt">Coding professionale, debug complesso  →  Claude</span>
+<span class="cmt">Ricerca web + risposta aggiornata      →  GPT-4o o Perplexity</span>
+<span class="cmt">Generare immagini insieme al testo     →  GPT-4o (+ DALL-E)</span>
+<span class="cmt">Uso quotidiano generico                →  GPT-4o (più familiare)</span>
+<span class="cmt">Integrazione Gmail / Docs / Drive      →  Gemini</span>
+<span class="cmt">Analisi video o audio lungo            →  Gemini 1.5 Pro</span>
+<span class="cmt">Privacy totale, zero costi API         →  Llama locale via Ollama</span>
+<span class="cmt">Testo in italiano di qualità           →  Claude o Mistral</span></pre>
+              </div>
+            </div>
+
+            <div class="section" id="s-costi">
+              <h2>💰 I costi reali: piano gratuito vs a pagamento</h2>
+              <p>Tutti e tre offrono un piano gratuito utilizzabile. La differenza sostanziale tra gratuito e a pagamento:</p>
+              <ul>
+                <li><strong>Gratuito</strong> — Accesso al modello base (non il più potente), limiti di messaggi giornalieri, nessuna priorità nei momenti di picco, funzionalità ridotte.</li>
+                <li><strong>A pagamento (~$20/mese)</strong> — Modello top, nessun limite pratico di messaggi, accesso anticipato alle nuove funzionalità, priorità di risposta.</li>
+                <li><strong>API</strong> — Per sviluppatori. Paghi solo quello che usi, nessun abbonamento fisso. Ideale per integrare AI nelle proprie app.</li>
+              </ul>
+              <div class="callout callout-warning">
+                ⚠️ <strong>Consiglio:</strong> Inizia con il piano gratuito di due o tre modelli diversi. Dopo 2-3 settimane di uso reale capirai quale si adatta meglio al tuo workflow, e solo allora valuta l'abbonamento.
+              </div>
+            </div>
+
+          </div>
+
+          <div class="comments-section" style="margin-top:2rem">
+            <h2>💬 Commenti</h2>
+            <div class="comment-form">
+              <form id="comment-form">
+                <textarea id="comment-text" placeholder="Scrivi un commento o una domanda..."></textarea>
+                <div class="comment-form-footer">
+                  <span class="comment-login-note" id="comment-login-note"></span>
+                  <button type="submit" class="submit-comment" id="comment-submit">Pubblica</button>
+                </div>
+              </form>
+            </div>
+            <div class="comments-list" id="comments-list"></div>
+          </div>
+        </div>
+
+        <aside class="guide-toc">
+          <div class="toc-title">In questa guida</div>
+          <ul class="toc-list">
+            <li><a href="#s-panoramica">Panoramica 2025</a></li>
+            <li><a href="#s-gpt">GPT-4o</a></li>
+            <li><a href="#s-claude">Claude</a></li>
+            <li><a href="#s-gemini">Gemini</a></li>
+            <li><a href="#s-opensource">Open source</a></li>
+            <li><a href="#s-confronto">Schema rapido</a></li>
+            <li><a href="#s-costi">Costi</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+    <footer><span>AI Guide — Contenuti gratuiti 🇮🇹</span><span>© 2026</span></footer>
+  </div>
+</div>
+
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h2>Benvenuto</h2><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login" onclick="switchTab('login')">Accedi</button>
+      <button class="modal-tab" data-tab="register" onclick="switchTab('register')">Registrati</button>
+    </div>
+    <div class="modal-panel" data-panel="login">
+      <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <p class="form-error"></p>
+      <button class="form-submit" onclick="handleAuth('login')">Accedi</button>
+    </div>
+    <div class="modal-panel" data-panel="register" style="display:none">
+      <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password (min 8 caratteri)</label><input type="password" placeholder="••••••••"></div>
+      <p class="form-error"></p>
+      <button class="form-submit" onclick="handleAuth('register')">Registrati</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderSidebar('modelli');
+  const user = getUser();
+  const authBtn = document.getElementById('topbar-auth-btn');
+  if (user && authBtn) { authBtn.textContent = user.email.split('@')[0]; authBtn.onclick = () => { clearAuth(); location.reload(); }; }
+  initFavorite('modelli');
+  initComments('modelli');
+});
+</script>
+</body>
+</html>

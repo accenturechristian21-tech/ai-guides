@@ -1,6 +1,16 @@
-/* ── AUTH STATE ── */
 const API = window.location.hostname === 'localhost' ? 'http://localhost:3001' : '';
 
+/* ── UTILS ── */
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+}
+
+/* ── AUTH STATE ── */
 function getToken()  { return localStorage.getItem('ag_token'); }
 function getUser()   { const u = localStorage.getItem('ag_user'); return u ? JSON.parse(u) : null; }
 function setAuth(token, user) {
@@ -16,7 +26,6 @@ function clearAuth() {
 function initSidebar(activeId) {
   const user = getUser();
 
-  // User area
   const userBtn = document.getElementById('sidebar-user-btn');
   if (userBtn) {
     if (user) {
@@ -30,15 +39,13 @@ function initSidebar(activeId) {
     }
   }
 
-  // Active nav
   if (activeId) {
     document.querySelectorAll('.nav-item').forEach(el => {
       if (el.dataset.id === activeId) el.classList.add('active');
     });
   }
 
-  // Mobile toggle
-  const toggle = document.getElementById('menu-toggle');
+  const toggle  = document.getElementById('menu-toggle');
   const sidebar = document.getElementById('sidebar');
   const overlay = document.getElementById('sidebar-overlay');
 
@@ -56,7 +63,7 @@ function initSidebar(activeId) {
 
 /* ── SEARCH ── */
 function initSearch() {
-  const input = document.getElementById('search-input');
+  const input   = document.getElementById('search-input');
   const results = document.getElementById('search-results');
   if (!input || !results || typeof GUIDES === 'undefined') return;
 
@@ -74,9 +81,9 @@ function initSearch() {
       results.innerHTML = '<div class="search-result-item"><span class="sr-title" style="color:var(--muted)">Nessun risultato</span></div>';
     } else {
       results.innerHTML = matches.map(g => `
-        <a href="${g.file}" class="search-result-item">
-          <span class="sr-tag">${g.tag}</span>
-          <span class="sr-title">${g.title}</span>
+        <a href="${escHtml(g.file)}" class="search-result-item">
+          <span class="sr-tag">${escHtml(g.tag)}</span>
+          <span class="sr-title">${escHtml(g.title)}</span>
         </a>`).join('');
     }
     results.style.display = 'block';
@@ -142,14 +149,17 @@ function closeModal() {
 function switchTab(tab) {
   document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
   document.querySelectorAll('.modal-panel').forEach(p => p.style.display = p.dataset.panel === tab ? 'block' : 'none');
-  document.getElementById('auth-error').textContent = '';
+  const errEl = document.querySelector('.modal-panel[style*="block"] .form-error, .modal-panel:not([style*="none"]) .form-error');
+  if (errEl) errEl.textContent = '';
 }
 
 async function handleAuth(type) {
-  const email = document.getElementById('auth-email').value.trim();
-  const pass  = document.getElementById('auth-pass').value;
-  const errEl = document.getElementById('auth-error');
-  const btn   = document.getElementById('auth-submit');
+  /* Always read from the currently visible panel to avoid duplicate-ID confusion */
+  const panel  = document.querySelector(`.modal-panel[data-panel="${type}"]`);
+  const email  = panel.querySelector('input[type="email"]').value.trim();
+  const pass   = panel.querySelector('input[type="password"]').value;
+  const errEl  = panel.querySelector('.form-error');
+  const btn    = panel.querySelector('.form-submit');
 
   if (!email || !pass) { errEl.textContent = 'Compila tutti i campi'; return; }
   btn.disabled = true;
@@ -182,7 +192,6 @@ async function initFavorite(guideId) {
   const token = getToken();
   if (!token) { btn.onclick = () => openModal(); return; }
 
-  // Carica stato preferito
   try {
     const res  = await fetch(`${API}/api/favorites`, { headers: { Authorization: `Bearer ${token}` } });
     const favs = await res.json();
@@ -217,13 +226,13 @@ async function initComments(guideId) {
       }
       container.innerHTML = list.map(c => `
         <div class="comment">
-          <div class="comment-avatar">${c.user_name[0].toUpperCase()}</div>
+          <div class="comment-avatar">${escHtml(c.user_name[0].toUpperCase())}</div>
           <div class="comment-body">
             <div class="comment-header">
-              <span class="comment-author">${c.user_name}</span>
+              <span class="comment-author">${escHtml(c.user_name)}</span>
               <span class="comment-date">${new Date(c.created_at).toLocaleDateString('it-IT')}</span>
             </div>
-            <p class="comment-text">${c.content.replace(/</g,'&lt;')}</p>
+            <p class="comment-text">${escHtml(c.content)}</p>
           </div>
         </div>`).join('');
     } catch {
@@ -251,7 +260,7 @@ async function initComments(guideId) {
     form.onsubmit = async e => {
       e.preventDefault();
       const text = textarea?.value.trim();
-      if (!text) return;
+      if (!text || text.length > 1000) return;
       submitEl.disabled = true;
       try {
         await fetch(`${API}/api/comments/${guideId}`, {

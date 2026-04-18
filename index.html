@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Guide — Impara a usare l'intelligenza artificiale</title>
   <meta name="description" content="Guide pratiche su agenti AI, API e prompt engineering.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -34,7 +35,7 @@
         <h1>Padroneggia<br><span class="grad">l'intelligenza artificiale</span></h1>
         <p>Guide pratiche per sviluppatori e curiosi. Niente teoria — solo esempi concreti e codice pronto all'uso.</p>
         <div class="hero-actions">
-          <a href="guida-agente.html" class="hero-btn hero-btn-primary">Inizia a leggere →</a>
+          <a href="guida-intro.html" class="hero-btn hero-btn-primary">Inizia a leggere →</a>
           <a href="archive.html" class="hero-btn hero-btn-outline">Tutte le guide</a>
         </div>
       </section>
@@ -50,7 +51,7 @@
 
     <footer>
       <span>AI Guide — Contenuti gratuiti sull'intelligenza artificiale 🇮🇹</span>
-      <span>© 2025</span>
+      <span>© 2026</span>
     </footer>
   </div>
 </div>
@@ -112,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const grid = document.getElementById('guides-grid');
   if (grid) {
     grid.innerHTML = GUIDES.map(g => `
-      <a href="${g.file}" class="guide-card">
+      <a href="${g.file}" class="guide-card gc-${g.iconClass.replace('icon-','')}">
         <div class="card-top">
           <div class="card-icon ${g.iconClass}">${g.icon}</div>
           <span class="card-tag ${g.tagClass}">${g.tag}</span>

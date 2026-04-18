@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI e Privacy — AI Guide</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="reading-progress"></div>
+<div id="sidebar-overlay" class="sidebar-overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">☰</button>
+        <div class="topbar-breadcrumb">
+          <a href="index.html">Home</a><span class="sep"> / </span>
+          <a href="archive.html">Guide</a><span class="sep"> / </span>
+          <span class="current">AI e Privacy</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button class="topbar-btn btn-ghost" onclick="openModal('login')" id="topbar-auth-btn">Accedi</button>
+      </div>
+    </header>
+
+    <main class="page page-narrow">
+      <div class="guide-layout">
+        <div>
+          <div class="guide-header">
+            <a href="archive.html" class="back-link">← Tutte le guide</a>
+            <h1>AI e Privacy: <span>rischi e buone pratiche</span></h1>
+            <div class="guide-meta-bar">
+              <span class="meta-pill">🔒 Sicurezza</span>
+              <span class="meta-pill">⏱ 6 min</span>
+              <span class="meta-pill">🎯 Base</span>
+              <button class="fav-btn" id="fav-btn">☆ Salva</button>
+            </div>
+          </div>
+
+          <div class="article">
+
+            <div class="section" id="s-cosa-succede">
+              <h2>🔍 Cosa succede ai tuoi dati</h2>
+              <p>Quando scrivi un messaggio a ChatGPT o Claude, quel testo viene inviato ai server dell'azienda, elaborato dal modello e — nella maggior parte dei casi — <strong>usato per migliorare i modelli futuri</strong>. Non in modo immediato e diretto, ma le conversazioni vengono analizzate dai team di sicurezza e potrebbero contribuire al training.</p>
+              <p>Questo non è un problema per la maggior parte degli usi personali. Diventa un problema quando inserisci:</p>
+              <ul>
+                <li>Dati personali di clienti (nome, email, CF, IBAN)</li>
+                <li>Segreti commerciali o codice proprietario non pubblicato</li>
+                <li>Documenti riservati con NDA</li>
+                <li>Informazioni mediche o legali sensibili</li>
+                <li>Credenziali, password, chiavi API</li>
+              </ul>
+              <div class="callout callout-warning">
+                ⚠️ <strong>Regola d'oro:</strong> Non inserire in un chatbot pubblico nulla che non metteresti in una email inviata a uno sconosciuto.
+              </div>
+            </div>
+
+            <div class="section" id="s-policy">
+              <h2>📋 Le policy dei principali servizi</h2>
+              <p>Ogni provider ha policy diverse. Ecco cosa sapere sui tre principali:</p>
+              <ul>
+                <li>
+                  <strong>ChatGPT (OpenAI)</strong> — Di default usa le conversazioni per il training. Puoi disattivarlo in Impostazioni → Controlli dei dati → "Migliora il modello per tutti". Con ChatGPT Team o Enterprise i dati NON vengono usati per il training.
+                </li>
+                <li>
+                  <strong>Claude (Anthropic)</strong> — Le conversazioni del piano gratuito/Pro possono essere revisionate dai team di sicurezza ma Anthropic dichiara di non usarle per il training senza consenso esplicito. Con Claude for Work (enterprise) i dati sono isolati.
+                </li>
+                <li>
+                  <strong>Gemini (Google)</strong> — Google raccoglie dati per migliorare i prodotti. Con Workspace Business/Enterprise i dati non vengono usati per training e rimangono nell'organizzazione.
+                </li>
+              </ul>
+              <div class="callout callout-tip">
+                ✅ <strong>Per uso aziendale serio:</strong> valuta sempre il piano enterprise del provider scelto. Il costo aggiuntivo è giustificato dalla garanzia di non usare i tuoi dati per training.
+              </div>
+            </div>
+
+            <div class="section" id="s-non-mettere">
+              <h2>🚫 Cosa non mettere MAI in un prompt</h2>
+              <ul>
+                <li><strong>Password e chiavi API</strong> — Anche se "oscurate" parzialmente. Mai.</li>
+                <li><strong>Dati personali identificativi</strong> — Codice fiscale, numero di carta, IBAN di clienti reali. Usa dati fittizi per i test.</li>
+                <li><strong>Codice con credenziali hardcoded</strong> — "Aiutami a migliorare questo codice: AWS_KEY=AKIA..." — mai inviare codice con chiavi reali.</li>
+                <li><strong>Documenti con NDA</strong> — Se hai firmato un accordo di riservatezza su un documento, non può uscire dalla tua organizzazione.</li>
+                <li><strong>Dati medici di pazienti</strong> — Viola GDPR e normative sanitarie. Anonimizza sempre prima.</li>
+                <li><strong>Piani strategici riservati</strong> — Fusioni, acquisizioni, lanci prodotto non ancora pubblici.</li>
+              </ul>
+            </div>
+
+            <div class="section" id="s-alternative">
+              <h2>🛡️ Alternative per uso privato e aziendale</h2>
+              <p>Se la privacy è una priorità, esistono alternative che mantengono i dati sul tuo hardware:</p>
+              <ul>
+                <li>
+                  <strong>Ollama + Llama 3</strong> — Esegui modelli open source direttamente sul tuo Mac o PC. Zero dati inviati a server esterni. Gratis. Richiede hardware decente (16GB RAM come minimo).
+                </li>
+                <li>
+                  <strong>LM Studio</strong> — App desktop per Windows/Mac che permette di scaricare ed eseguire modelli locali con un'interfaccia grafica semplice. Ottimo per iniziare senza la riga di comando.
+                </li>
+                <li>
+                  <strong>Jan.ai</strong> — Alternativa open source a ChatGPT che gira in locale. Interfaccia simile a ChatGPT ma tutto resta sul tuo computer.
+                </li>
+                <li>
+                  <strong>API con modalità "no training"</strong> — Sia OpenAI che Anthropic offrono API dove i dati non vengono usati per training per contratto. Per sviluppatori aziendali è la soluzione più pratica.
+                </li>
+              </ul>
+
+              <div class="code-block">
+                <div class="code-header">
+                  <div class="code-dots"><span></span><span></span><span></span></div>
+                  <span class="code-lang">SHELL — Ollama in locale</span>
+                  <button class="copy-btn">Copia</button>
+                </div>
+                <pre><span class="cmt"># Installa Ollama (Mac)</span>
+brew install ollama
+
+<span class="cmt"># Scarica ed esegui Llama 3.2 (3B, leggero)</span>
+ollama run llama3.2
+
+<span class="cmt"># Per modelli più capaci (richiede più RAM):</span>
+ollama run llama3.3:70b    <span class="cmt"># 40GB RAM</span>
+ollama run mistral         <span class="cmt"># 8GB RAM, ottimo per italiano</span>
+
+<span class="cmt"># Tutto gira in locale — zero dati inviati fuori</span></pre>
+              </div>
+            </div>
+
+            <div class="section" id="s-gdpr">
+              <h2>⚖️ GDPR e AI: cosa deve sapere chi lavora in Europa</h2>
+              <p>Il GDPR si applica anche all'uso dell'AI in azienda. I punti chiave:</p>
+              <ul>
+                <li><strong>Dati di terzi</strong> — Se elabori dati personali di clienti EU con uno strumento AI, stai potenzialmente "trasferendo" quei dati a un paese terzo (USA). Questo richiede basi legali e DPA (Data Processing Agreement) con il provider.</li>
+                <li><strong>Decisioni automatizzate</strong> — Il GDPR limita le decisioni prese esclusivamente da sistemi automatici che impattano le persone (art. 22). Un'AI che decide in autonomia su assunzioni o credito può essere problematica.</li>
+                <li><strong>DPA obbligatorio</strong> — Se usi AI per elaborare dati personali in ambito lavorativo, verifica che il provider abbia firmato un Data Processing Agreement conforme al GDPR.</li>
+              </ul>
+              <div class="callout callout-info">
+                💡 OpenAI, Anthropic e Google offrono tutti DPA per i piani business/enterprise. Per il piano gratuito o consumer non è garantito.
+              </div>
+            </div>
+
+            <div class="section" id="s-pratiche">
+              <h2>✅ Buone pratiche quotidiane</h2>
+              <div class="steps">
+                <div class="step">
+                  <div class="step-num">1</div>
+                  <div class="step-content">
+                    <h3>Anonimizza prima di incollare</h3>
+                    <p>Prima di incollare un documento con dati reali, sostituisci nomi propri con "Mario Rossi", email con "test@example.com", numeri reali con placeholder. Poi lavora con l'AI sul contenuto anonimizzato.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">2</div>
+                  <div class="step-content">
+                    <h3>Disattiva il training nel piano consumer</h3>
+                    <p>In ChatGPT: Impostazioni → Controlli dei dati → disattiva "Migliora il modello per tutti". In Claude non è necessario per default. In Gemini: Attività → Attività App Gemini → Pausa.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">3</div>
+                  <div class="step-content">
+                    <h3>Usa versioni aziendali per dati sensibili</h3>
+                    <p>ChatGPT Team, Claude for Work, Gemini Workspace Enterprise: tutti garantiscono che i tuoi dati non vengano usati per training e rimangano nella tua organizzazione.</p>
+                  </div>
+                </div>
+                <div class="step">
+                  <div class="step-num">4</div>
+                  <div class="step-content">
+                    <h3>Forma il tuo team</h3>
+                    <p>Crea una semplice policy interna: "cosa si può mettere nell'AI" e "cosa non si può mettere". Una pagina, chiara e condivisa con tutti, vale più di mille disclaimer legali.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="comments-section" style="margin-top:2rem">
+            <h2>💬 Commenti</h2>
+            <div class="comment-form">
+              <form id="comment-form">
+                <textarea id="comment-text" placeholder="Scrivi un commento o una domanda..."></textarea>
+                <div class="comment-form-footer">
+                  <span class="comment-login-note" id="comment-login-note"></span>
+                  <button type="submit" class="submit-comment" id="comment-submit">Pubblica</button>
+                </div>
+              </form>
+            </div>
+            <div class="comments-list" id="comments-list"></div>
+          </div>
+        </div>
+
+        <aside class="guide-toc">
+          <div class="toc-title">In questa guida</div>
+          <ul class="toc-list">
+            <li><a href="#s-cosa-succede">Cosa succede ai dati</a></li>
+            <li><a href="#s-policy">Policy dei servizi</a></li>
+            <li><a href="#s-non-mettere">Cosa non mettere</a></li>
+            <li><a href="#s-alternative">Alternative private</a></li>
+            <li><a href="#s-gdpr">GDPR e AI</a></li>
+            <li><a href="#s-pratiche">Buone pratiche</a></li>
+          </ul>
+        </aside>
+      </div>
+    </main>
+    <footer><span>AI Guide — Contenuti gratuiti 🇮🇹</span><span>© 2026</span></footer>
+  </div>
+</div>
+
+<div class="modal-overlay" id="auth-modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h2>Benvenuto</h2><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-tabs">
+      <button class="modal-tab active" data-tab="login" onclick="switchTab('login')">Accedi</button>
+      <button class="modal-tab" data-tab="register" onclick="switchTab('register')">Registrati</button>
+    </div>
+    <div class="modal-panel" data-panel="login">
+      <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <p class="form-error"></p>
+      <button class="form-submit" onclick="handleAuth('login')">Accedi</button>
+    </div>
+    <div class="modal-panel" data-panel="register" style="display:none">
+      <div class="form-group"><label>Email</label><input type="email" placeholder="tu@email.com"></div>
+      <div class="form-group"><label>Password (min 8 caratteri)</label><input type="password" placeholder="••••••••"></div>
+      <p class="form-error"></p>
+      <button class="form-submit" onclick="handleAuth('register')">Registrati</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/sidebar.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  renderSidebar('privacy');
+  const user = getUser();
+  const authBtn = document.getElementById('topbar-auth-btn');
+  if (user && authBtn) { authBtn.textContent = user.email.split('@')[0]; authBtn.onclick = () => { clearAuth(); location.reload(); }; }
+  initFavorite('privacy');
+  initComments('privacy');
+});
+</script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-/* Sidebar HTML iniettato dinamicamente in ogni pagina */
 function renderSidebar(activeId) {
   const sidebar = document.getElementById('sidebar');
   if (!sidebar) return;
@@ -36,11 +35,11 @@ function renderSidebar(activeId) {
         <a href="guida-tools.html" class="nav-item" data-id="tools">
           <span class="nav-icon">🛠️</span> I migliori tool AI
         </a>
-        <a href="guida-agente.html" class="nav-item" data-id="agente">
-          <span class="nav-icon">🤖</span> Creare un Agente AI
+        <a href="guida-lavoro.html" class="nav-item" data-id="lavoro">
+          <span class="nav-icon">💼</span> AI nel lavoro
         </a>
         <a href="archive.html" class="nav-item" data-id="archive-more" style="color:var(--muted);font-size:.8rem;padding:.35rem 1.4rem">
-          <span class="nav-icon">···</span> Altre 2 guide →
+          <span class="nav-icon">···</span> Altre 3 guide →
         </a>
       </div>
 
@@ -80,7 +79,7 @@ async function loadFavoritesSidebar() {
     const guides = typeof GUIDES !== 'undefined' ? GUIDES : [];
     list.innerHTML = favs.map(id => {
       const g = guides.find(x => x.id === id);
-      return g ? `<a href="${g.file}" class="nav-item"><span class="nav-icon">⭐</span>${g.title}</a>` : '';
+      return g ? `<a href="${g.file}" class="nav-item"><span class="nav-icon">⭐</span>${escHtml(g.title)}</a>` : '';
     }).join('');
   } catch {}
 }
