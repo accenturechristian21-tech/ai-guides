@@ -4,6 +4,7 @@
   "main": "src/server.js",
   "scripts": { "start": "node src/server.js" },
   "dependencies": {
+    "@aws-sdk/client-ses": "^3.600.0",
     "bcryptjs": "^2.4.3",
     "better-sqlite3": "^9.6.0",
     "cors": "^2.8.5",

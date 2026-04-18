@@ -172,16 +172,48 @@ async function handleAuth(type) {
       body: JSON.stringify({ email, password: pass })
     });
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || 'Errore');
+
+    if (!res.ok) {
+      if (data.code === 'UNVERIFIED') {
+        errEl.innerHTML = `${escHtml(data.error)} <a href="#" onclick="resendVerification('${escHtml(email)}')" style="color:var(--accent-l)">Invia di nuovo</a>`;
+      } else {
+        errEl.textContent = data.error || 'Errore';
+      }
+      return;
+    }
+
+    if (data.needsVerification) {
+      errEl.style.color = 'var(--green)';
+      errEl.textContent = data.message;
+      btn.disabled = false;
+      btn.textContent = 'Registrati';
+      return;
+    }
+
     setAuth(data.token, data.user);
     closeModal();
     location.reload();
   } catch (e) {
-    errEl.textContent = e.message;
+    errEl.textContent = 'Errore di rete. Riprova.';
   } finally {
     btn.disabled = false;
     btn.textContent = type === 'login' ? 'Accedi' : 'Registrati';
   }
+}
+
+/* ── RESEND VERIFICATION ── */
+async function resendVerification(email) {
+  try {
+    const res  = await fetch(`${API}/api/auth/resend-verification`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email })
+    });
+    const data = await res.json();
+    const panel = document.querySelector('.modal-panel[data-panel="login"]');
+    const errEl = panel?.querySelector('.form-error');
+    if (errEl) { errEl.style.color = 'var(--green)'; errEl.textContent = data.message || 'Link inviato!'; }
+  } catch {}
 }
 
 /* ── FAVORITES ── */

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifica email — AI Guide</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .verify-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .verify-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+    }
+    .verify-icon {
+      font-size: 3rem;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+    .verify-card h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: .75rem;
+    }
+    .verify-card p {
+      color: var(--sub);
+      font-size: .95rem;
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+    .verify-spinner {
+      width: 40px; height: 40px;
+      border: 3px solid var(--border);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin: 1rem auto 1.5rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .verify-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-h));
+      color: #fff;
+      text-decoration: none;
+      padding: .7rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .verify-btn:hover { opacity: .9; }
+    .verify-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      text-decoration: none;
+      margin-bottom: 2rem;
+    }
+    .verify-logo-icon {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-l));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+    }
+    .verify-logo-text { font-weight: 700; color: var(--text); }
+    .verify-logo-text span { color: var(--accent-l); }
+    .countdown { color: var(--muted); font-size: .85rem; margin-top: .75rem; }
+  </style>
+</head>
+<body>
+<div class="verify-wrap">
+  <div class="verify-card" id="card">
+    <a href="index.html" class="verify-logo">
+      <div class="verify-logo-icon">⚡</div>
+      <div class="verify-logo-text">AI <span>Guide</span></div>
+    </a>
+
+    <!-- stato: loading -->
+    <div id="state-loading">
+      <div class="verify-spinner"></div>
+      <h1>Verifica in corso...</h1>
+      <p>Stiamo verificando il tuo account, attendi un momento.</p>
+    </div>
+
+    <!-- stato: success -->
+    <div id="state-success" style="display:none">
+      <span class="verify-icon">✅</span>
+      <h1>Email verificata!</h1>
+      <p>Il tuo account è attivo. Verrai reindirizzato alla home tra pochi secondi.</p>
+      <a href="index.html" class="verify-btn">Vai alla home →</a>
+      <p class="countdown" id="countdown"></p>
+    </div>
+
+    <!-- stato: error -->
+    <div id="state-error" style="display:none">
+      <span class="verify-icon">❌</span>
+      <h1 id="error-title">Link non valido</h1>
+      <p id="error-msg">Il link di verifica non è valido o è già stato utilizzato.</p>
+      <a href="index.html" class="verify-btn">Torna alla home</a>
+    </div>
+
+    <!-- stato: expired -->
+    <div id="state-expired" style="display:none">
+      <span class="verify-icon">⏰</span>
+      <h1>Link scaduto</h1>
+      <p>Il link di verifica è scaduto. Inserisci la tua email per riceverne uno nuovo.</p>
+      <form id="resend-form" style="text-align:left;margin-top:1rem">
+        <div style="margin-bottom:.75rem">
+          <input type="email" id="resend-email" placeholder="la-tua@email.com"
+            style="width:100%;background:var(--bg-raised);border:1px solid var(--border);border-radius:8px;padding:.65rem .9rem;color:var(--text);font-family:inherit;font-size:.875rem;outline:none">
+        </div>
+        <button type="submit" class="verify-btn" style="width:100%;justify-content:center">Invia nuovo link</button>
+        <p id="resend-msg" style="color:var(--accent-l);font-size:.85rem;margin-top:.75rem;display:none"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+(async () => {
+  const token = new URLSearchParams(location.search).get('token');
+
+  function show(id) {
+    ['state-loading','state-success','state-error','state-expired'].forEach(s => {
+      document.getElementById(s).style.display = s === id ? 'block' : 'none';
+    });
+  }
+
+  if (!token) {
+    show('state-error');
+    document.getElementById('error-msg').textContent = 'Nessun token di verifica trovato nell\'URL.';
+    return;
+  }
+
+  try {
+    const res  = await fetch(`/api/auth/verify/${encodeURIComponent(token)}`);
+    const data = await res.json();
+
+    if (res.ok) {
+      setAuth(data.token, data.user);
+      show('state-success');
+      let sec = 4;
+      const cd = document.getElementById('countdown');
+      const iv = setInterval(() => {
+        cd.textContent = `Reindirizzamento tra ${sec--} secondi...`;
+        if (sec < 0) { clearInterval(iv); location.href = 'index.html'; }
+      }, 1000);
+    } else if (data.code === 'EXPIRED') {
+      show('state-expired');
+    } else {
+      show('state-error');
+      document.getElementById('error-msg').textContent = data.error || 'Errore durante la verifica.';
+    }
+  } catch {
+    show('state-error');
+    document.getElementById('error-msg').textContent = 'Errore di rete. Controlla la connessione e riprova.';
+  }
+})();
+
+document.getElementById('resend-form')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const email = document.getElementById('resend-email').value.trim();
+  const msg   = document.getElementById('resend-msg');
+  const btn   = e.target.querySelector('button');
+  if (!email) return;
+  btn.disabled = true;
+  btn.textContent = '...';
+  try {
+    const res  = await fetch('/api/auth/resend-verification', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email }),
+    });
+    const data = await res.json();
+    msg.textContent = data.message || 'Link inviato!';
+    msg.style.display = 'block';
+  } catch {
+    msg.textContent = 'Errore di rete. Riprova.';
+    msg.style.display = 'block';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Invia nuovo link';
+  }
+});
+</script>
+</body>
+</html>
